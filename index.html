@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=600">
+<meta http-equiv="refresh" content="1800">
+<title>Tablero arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:#fff}
+/* Pantalla Kindle: 600x800, solo blanco y negro, layout con tablas */
+.k{width:600px;height:800px;background:#fff;color:#000;overflow:hidden;padding:12px 14px;font:22px/1.15 "VT323","Courier New",monospace;-webkit-box-sizing:border-box;box-sizing:border-box}
+.k *{-webkit-box-sizing:border-box;box-sizing:border-box}
+.k .px{font-family:"Press Start 2P","Courier New",monospace}
+.k table{border-collapse:collapse;width:100%}
+.k td{vertical-align:top;padding:0}
+.k .bar{border-bottom:4px solid #000;font-size:12px}
+.k .bar td{padding-bottom:7px}
+.k .bar td+td{text-align:right}
+.k .gap{height:10px}
+.k .box{border:4px solid #000;padding:8px 10px}
+.k .lbl{font-size:10px;display:block;margin-bottom:6px}
+.k .clock{font-size:66px;line-height:1;letter-spacing:-2px;white-space:nowrap}
+.k .clock small{font-size:20px;letter-spacing:0;margin-left:6px}
+.k .date{font-size:26px;margin:4px 0 10px}
+.k .hp td{padding:0 2px 0 0}
+.k .hp i{display:block;height:20px;border:3px solid #000}
+.k .hp i.f{background:#000}
+.k .hpl{font-size:12px;width:44px;vertical-align:middle;padding-right:6px}
+.k .hpn{font-size:20px;text-align:right;white-space:nowrap;width:110px;vertical-align:middle;padding-left:8px}
+.k .wx svg{display:block;margin:0 0 4px}
+.k .temp{font-size:30px;line-height:1}
+.k .temp span{font-size:22px}
+.k .alert{background:#000;color:#fff;padding:9px 12px}
+.k .alert .px{font-size:14px;display:block;margin-bottom:5px}
+.k .q ul{margin:0;padding:0}
+.k .q li{list-style:none;padding:1px 0 2px;line-height:1.05;border-bottom:2px dotted #000}
+.k .q li:last-child{border-bottom:0}
+.k .q .t{font-family:"Press Start 2P","Courier New",monospace;font-size:11px;display:inline-block;width:72px}
+.k .cal td{text-align:center;font-size:21px;line-height:26px;width:14.28%}
+.k .cal th{font:400 9px/22px "Press Start 2P","Courier New",monospace}
+.k .cal .hoy{background:#000;color:#fff}
+.k .cal .v{outline:2px dashed #000;outline-offset:-3px}
+.k .cal caption{font:400 10px/1 "Press Start 2P","Courier New",monospace;padding-bottom:6px;text-align:left}
+.k .moon{margin-top:8px;padding:6px 8px}
+.k .moon .lbl{margin-bottom:4px}
+.k .mg{border-collapse:collapse;width:auto;font-size:0;line-height:0}
+.k .mg td{width:3px;height:3px;padding:0}
+.k .mg td.b{background:#000}
+.k .mn{padding-left:10px;vertical-align:middle;font-size:20px;line-height:1.05}
+.k .w b{font:400 15px/1.2 "Press Start 2P","Courier New",monospace;display:block}
+.k .ex{font-size:19px;margin-top:5px;line-height:1.1}
+.k .foot{border-top:4px solid #000;font-size:22px}
+.k .foot td{padding-top:7px}
+.k .foot td+td{text-align:right;font-size:16px;white-space:nowrap;vertical-align:bottom}
+</style>
+</head>
+<body>
+
+<div class="k">
+
+<table class="bar px"><tr><td>1UP PLAYER 1</td><td>MISIONES 1/7</td></tr></table>
+<div class="gap"></div>
+
+<table><tr>
+<td>
+<div class="clock px"><span id="ck">2:35</span><small id="ap">PM</small></div>
+<div class="date" id="dt">Lunes 14 de diciembre</div>
+<table class="hp" id="hp"><tr>
+<td class="hpl px">HP</td>
+<td><i class="f"></i></td><td><i class="f"></i></td><td><i class="f"></i></td><td><i class="f"></i></td><td><i class="f"></i></td><td><i class="f"></i></td><td><i class="f"></i></td><td><i class="f"></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td>
+<td class="hpn" id="hpn">8h 25m</td>
+</tr></table>
+</td>
+<td style="width:14px"></td>
+<td style="width:170px">
+<div class="box wx">
+<span class="lbl px">CLIMA</span>
+<table><tr><td style="width:84px"><svg viewBox="0 0 20 14" width="80" height="56" shape-rendering="crispEdges" fill="#000"><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/></svg></td><td style="vertical-align:middle"><div class="temp">25°<span>C</span></div></td></tr></table>
+<div>Nublado</div>
+<div style="font-size:18px">Boca del Río</div>
+</div>
+</td>
+</tr></table>
+<div class="gap"></div>
+
+<div class="alert"><span class="px">¡REVISA ESTO!</span>Mañana es el último día para dejar todo listo: maleta, ropa y baterías.</div>
+<div class="gap"></div>
+
+<table><tr>
+<td class="box q">
+<span class="lbl px">MISIONES DE HOY</span>
+<ul>
+<li>[X] <s>Comprar boletos</s></li>
+<li>[ ] Lavar ropa</li>
+<li>[ ] Hacer la maleta</li>
+<li>[ ] Cargar baterías</li>
+<li>[ ] Regalos para amigos</li>
+<li>[ ] Imprimir guía de dibujo</li>
+<li>[ ] Cera de cejas</li>
+</ul>
+</td>
+<td style="width:12px"></td>
+<td style="width:196px">
+<table class="cal" id="cal">
+<caption>DIC 2026</caption>
+<tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr>
+<tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+<tr><td class="hoy">14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+<tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+<tr><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td></tr>
+</table>
+<div class="box moon">
+<span class="lbl px">LUNA</span>
+<table style="width:auto"><tr><td id="mpic"><table class="mg"><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td class="b"></td><td class="b"></td><td></td><td></td></tr><tr><td></td><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td class="b"></td><td></td><td></td></tr><tr><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td class="b"></td><td></td></tr><tr><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td class="b"></td><td></td></tr><tr><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td class="b"></td><td></td></tr><tr><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td class="b"></td><td></td></tr><tr><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td class="b"></td><td></td></tr><tr><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td class="b"></td><td></td></tr><tr><td></td><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td class="b"></td><td></td><td></td></tr><tr><td></td><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td class="b"></td><td class="b"></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></td><td class="mn"><span id="mn">Creciente</span><br><span id="mx">Llena: 23 dic</span></td></tr></table>
+</div>
+</td>
+</tr></table>
+<div class="gap"></div>
+
+<table><tr>
+<td class="box w">
+<span class="lbl px">PALABRA DEL DÍA</span>
+<b>SERENDIPITY</b>
+<div>serendipia</div>
+<div class="ex">“It was pure serendipity.”<br>“Fue pura serendipia.”</div>
+</td>
+<td style="width:12px"></td>
+<td class="box w" style="width:196px">
+<span class="lbl px">NUEVA CANCIÓN</span>
+<div style="font-size:26px">♪ Move</div>
+<div>Adam Port, Stryv</div>
+<div class="ex">Afro house, 2024</div>
+</td>
+</tr></table>
+<div class="gap"></div>
+
+<table class="foot"><tr><td>INSERT COIN: cada misión tachada es un nivel más.</td><td>act. <span id="up">2:35 pm</span></td></tr></table>
+
+</div>
+<script>
+/* ES5 a propósito: el navegador del Kindle es limitado. Si falla, queda el contenido fijo. */
+(function () {
+  var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var MES3 = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+  var DIA_INICIO = 7, DIA_FIN = 23; /* horas de la barra de HP */
+  var VIAJE = [[1970, 0, 1], [1970, 0, 1]]; /* mes desde 0: 11 = diciembre */
+  var LUNA = 29.530588853, LUNA_NUEVA = Date.UTC(2000, 0, 6, 18, 14);
+
+  function el(id) { return document.getElementById(id); }
+  function dos(n) { return n < 10 ? '0' + n : '' + n; }
+  function hora12(d) { var h = d.getHours() % 12; return (h === 0 ? 12 : h) + ':' + dos(d.getMinutes()); }
+
+  function pintarHP(d) {
+    var ini = DIA_INICIO * 60, fin = DIA_FIN * 60, ahora = d.getHours() * 60 + d.getMinutes();
+    var quedan = Math.max(0, Math.min(fin - ini, fin - ahora));
+    var llenos = Math.round(quedan / (fin - ini) * 16);
+    var celdas = el('hp').getElementsByTagName('i');
+    for (var i = 0; i < celdas.length; i++) { celdas[i].className = i < llenos ? 'f' : ''; }
+    el('hpn').innerHTML = Math.floor(quedan / 60) + 'h ' + dos(quedan % 60) + 'm';
+  }
+
+  function enViaje(y, m, dia) {
+    var t = new Date(y, m, dia).getTime();
+    var a = new Date(VIAJE[0][0], VIAJE[0][1], VIAJE[0][2]).getTime();
+    var b = new Date(VIAJE[1][0], VIAJE[1][1], VIAJE[1][2]).getTime();
+    return t >= a && t <= b;
+  }
+
+  function pintarCalendario(d) {
+    var y = d.getFullYear(), m = d.getMonth(), hoy = d.getDate();
+    var vacios = (new Date(y, m, 1).getDay() + 6) % 7; /* semana empieza en lunes */
+    var total = new Date(y, m + 1, 0).getDate();
+    var html = '<caption>' + MES3[m] + ' ' + y + '</caption><tr><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th><th>D</th></tr><tr>';
+    var col = 0, i;
+    for (i = 0; i < vacios; i++) { html += '<td></td>'; col++; }
+    for (i = 1; i <= total; i++) {
+      var cls = i === hoy ? 'hoy' : (enViaje(y, m, i) ? 'v' : '');
+      html += '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + i + '</td>';
+      col++;
+      if (col === 7 && i < total) { html += '</tr><tr>'; col = 0; }
+    }
+    while (col > 0 && col < 7) { html += '<td></td>'; col++; }
+    el('cal').innerHTML = html + '</tr>';
+  }
+
+  function pintarLuna(d) {
+    var edad = ((d.getTime() - LUNA_NUEVA) / 864e5) % LUNA;
+    if (edad < 0) { edad += LUNA; }
+    var nombres = ['Nueva', 'Creciente', 'Cuarto creciente', 'Gibosa creciente', 'Llena', 'Gibosa menguante', 'Cuarto menguante', 'Menguante'];
+    var n = Math.floor((edad / LUNA) * 8 + 0.5) % 8;
+    el('mn').innerHTML = nombres[n];
+    var faltan = (LUNA / 2 - edad + LUNA) % LUNA;
+    var llena = new Date(d.getTime() + faltan * 864e5);
+    el('mx').innerHTML = n === 4 ? 'Hoy brilla' : 'Llena: ' + llena.getDate() + ' ' + MES3[llena.getMonth()].toLowerCase();
+    /* dibujo pixel 14x14: contorno y parte oscura en negro */
+    var p = edad / LUNA * 2 * Math.PI, N = 14, r = 6.5, html = '<table class="mg">';
+    for (var yy = 0; yy < N; yy++) {
+      html += '<tr>';
+      for (var xx = 0; xx < N; xx++) {
+        var x = xx + 0.5 - N / 2, y = yy + 0.5 - N / 2, dd = Math.sqrt(x * x + y * y), negro = false;
+        if (dd <= r) {
+          if (dd > r - 1.1) { negro = true; } else {
+            var w = Math.sqrt(r * r - y * y), corte = w * Math.cos(p);
+            var luz = p < Math.PI ? x > corte : x < -corte;
+            negro = !luz;
+          }
+        }
+        html += '<td' + (negro ? ' class="b"' : '') + '></td>';
+      }
+      html += '</tr>';
+    }
+    el('mpic').innerHTML = html + '</table>';
+  }
+
+  function tick() {
+    var d = new Date();
+    try {
+      el('ck').innerHTML = hora12(d);
+      el('ap').innerHTML = d.getHours() < 12 ? 'AM' : 'PM';
+      el('dt').innerHTML = DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+      pintarHP(d);
+      pintarCalendario(d);
+      pintarLuna(d);
+    } catch (e) {}
+  }
+  tick();
+  setInterval(tick, 60000);
+})();
+</script>
+
+</body>
+</html>
