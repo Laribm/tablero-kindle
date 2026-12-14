@@ -35,7 +35,7 @@
 .k .q li{list-style:none;padding:1px 0 2px;line-height:1.05;border-bottom:2px dotted #000}
 .k .q li:last-child{border-bottom:0}
 .k .q .t{font-family:"Courier New",monospace;font-size:16px;display:inline-block;width:72px}
-.k .cal td{text-align:center;font-size:21px;line-height:26px;width:14.28%}
+.k .cal td{text-align:center;font-size:17px;line-height:25px;width:14.28%;padding:0 1px}
 .k .cal th{font:bold 14px/22px "Courier New",monospace}
 .k .cal .hoy{background:#000;color:#fff}
 .k .cal .v{outline:2px dashed #000;outline-offset:-3px}
@@ -145,7 +145,7 @@
   var MES3 = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
   var DIA_INICIO = 7, DIA_FIN = 23; /* horas de la barra de HP */
   var VIAJE = [[1970, 0, 1], [1970, 0, 1]]; /* mes desde 0: 11 = diciembre */
-  var PUB = 1797283646583; /* momento de la publicacion (UTC, ms) */
+  var PUB = 1797283830248; /* momento de la publicacion (UTC, ms) */
   var ZONA = -6; /* hora del centro de Mexico, sin horario de verano */
   var LUNA = 29.530588853, LUNA_NUEVA = Date.UTC(2000, 0, 6, 18, 14);
   var desfase = null; /* diferencia entre el reloj del servidor y el del Kindle */
@@ -179,7 +179,7 @@
       var k = el('k');
       var w = document.documentElement.clientWidth || window.innerWidth;
       var h = window.innerHeight || document.documentElement.clientHeight;
-      var z = Math.min(w / 600, h / 800, 1);
+      var z = Math.min(w / 600, h / 800, 1) * 0.97;
       if (typeof k.style.zoom !== 'undefined') { k.style.zoom = z; }
       else { k.style.webkitTransform = 'scale(' + z + ')'; k.style.webkitTransformOrigin = '0 0'; }
     } catch (e) {}
